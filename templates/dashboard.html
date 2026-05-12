@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER DEFENSE DASHBOARD | PFA RED TEAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #040509;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --text-main: #e0e6ed;
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --neon-pink: #ff0055;
+            --glass: blur(15px) saturate(180%);
+            --border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(188, 19, 254, 0.1) 0%, transparent 40%);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .main-container { max-width: 1400px; margin: 0 auto; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: var(--border);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cyber-badge {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--neon-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+        }
+
+        .glass-card {
+            background-color: var(--card-bg);
+            backdrop-filter: var(--glass);
+            border-radius: 16px;
+            border: var(--border);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-value {
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        th { 
+            text-align: left; 
+            padding: 1.2rem; 
+            color: rgba(255, 255, 255, 0.5); 
+            text-transform: uppercase;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.05); 
+        }
+
+        td { 
+            padding: 1.2rem; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03); 
+        }
+
+        .intercepted { color: var(--neon-pink); font-weight: bold; }
+        
+        .pwd-cell { 
+            color: #fff; 
+            background: rgba(255, 0, 85, 0.15); 
+            padding: 6px 12px; 
+            border-radius: 6px; 
+            border: 1px solid var(--neon-pink);
+            font-weight: bold;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+        }
+
+        .btn-extract {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+            color: white; 
+            text-decoration: none; 
+            padding: 0.8rem 1.8rem; 
+            border-radius: 10px; 
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn-extract:hover { transform: scale(1.05); }
+
+        h3 {
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <h1>Operation: Neural Breach</h1>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <div class="cyber-badge">SYSTEM STATUS: MONITORING</div>
+                <a href="/export" class="btn-extract">Extract Data (CSV)</a>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="glass-card">
+                <div style="text-transform: uppercase; opacity: 0.6; font-size: 0.8rem; margin-bottom: 0.5rem;">Identifiants Interceptés</div>
+                <div class="stat-value">{{ total }}</div>
+                <p style="color: rgba(255,255,255,0.3); font-size: 0.85rem; margin-top: 10px;">Total des accès compromis sur le réseau.</p>
+            </div>
+            
+            <div class="glass-card">
+                <div style="text-transform: uppercase; opacity: 0.6; font-size: 0.8rem; margin-bottom: 0.5rem;">Taux de Sensibilisation</div>
+                <div class="stat-value">
+                    {% if total > 0 %}
+                        {{ (scores|length / total * 100)|round(1) }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+                </div>
+                <p style="color: rgba(255,255,255,0.3); font-size: 0.85rem; margin-top: 10px;">Pourcentage des victimes ayant fini le test.</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3 style="color: var(--neon-blue); margin-bottom: 1.5rem;">Transmission Logs (Credentials)</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Horodatage</th>
+                            <th>Email / ID</th>
+                            <th>Mot de Passe</th>
+                            <th>Adresse IP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                        <tr>
+                            <td style="color: rgba(255,255,255,0.5);">{{ row.timestamp }}</td>
+                            <td class="intercepted">{{ row.user_id }}</td>
+                            <td><span class="pwd-cell">{{ row.password }}</span></td>
+                            <td style="color: var(--neon-purple);"><code>{{ row.ip }}</code></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <h3 style="color: var(--neon-purple); margin-bottom: 1.5rem;">Suivi du Test de Sensibilisation</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cible (Email)</th>
+                            <th>Statut de Formation</th>
+                            <th>Date de Validation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in scores %}
+                        <tr>
+                            <td>{{ s.email }}</td>
+                            <td><span class="status-badge">✅ TEST COMPLÉTÉ</span></td>
+                            <td style="color: rgba(255,255,255,0.5);">{{ s.date }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% if not scores %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: rgba(255,255,255,0.2); padding: 2rem;">Aucun test validé pour le moment.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

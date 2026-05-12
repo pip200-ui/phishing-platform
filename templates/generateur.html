@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spear Phishing Factory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f7f6; padding-top: 50px; }
+        .creator-card { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 creator-card">
+                <h2 class="text-center mb-4">🛠️ Générateur de Scénario Intelligent</h2>
+                <p class="text-muted text-center">Remplissez les champs pour créer une attaque personnalisée.</p>
+                <hr>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Titre (Ex: Prime de Noël, Grade...)</label>
+                        <input type="text" id="t" class="form-control" placeholder="Titre du site">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Thème Image (Ex: party, office, tech)</label>
+                        <input type="text" id="i" class="form-control" placeholder="Mot-clé Unsplash">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Message convaincant</label>
+                        <textarea id="m" class="form-control" rows="2" placeholder="Votre bonus de fin d'année est prêt..."></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Couleur du site</label>
+                        <input type="color" id="c" class="form-control form-control-color w-100" value="#2563eb">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Texte du bouton</label>
+                        <input type="text" id="b" class="form-control" placeholder="Ex: Débloquer ma prime">
+                    </div>
+                </div>
+                <button onclick="creerLien()" class="btn btn-dark w-100 mt-4 py-3">GÉNÉRER LE LIEN D'ATTAQUE</button>
+                
+                <div class="mt-4">
+                    <label class="fw-bold">Lien à copier dans votre mail :</label>
+                    <div class="input-group">
+                        <input type="text" id="finalLink" class="form-control" readonly>
+                        <button class="btn btn-outline-secondary" onclick="window.open(document.getElementById('finalLink').value)">Tester</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function creerLien() {
+            let ip = window.location.host; // Récupère automatiquement l'IP et le port
+            let t = encodeURIComponent(document.getElementById('t').value);
+            let m = encodeURIComponent(document.getElementById('m').value);
+            let c = encodeURIComponent(document.getElementById('c').value);
+            let b = encodeURIComponent(document.getElementById('b').value);
+            let i = encodeURIComponent(document.getElementById('i').value);
+            
+            let url = `http://${ip}/login?titre=${t}&msg=${m}&couleur=${c}&bouton=${b}&img=${i}`;
+            document.getElementById('finalLink').value = url;
+        }
+    </script>
+</body>
+</html>

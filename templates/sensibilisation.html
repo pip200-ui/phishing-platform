@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberShield | Formation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --bg: #05050a; --neon-blue: #00f2ff; --text: #e2e8f0; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Urbanist', sans-serif; display: flex; height: 100vh; overflow: hidden; }
+        .sidebar { width: 300px; background: rgba(10, 11, 20, 0.95); border-right: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; padding: 25px; box-sizing: border-box; }
+        .logo { font-weight: 700; color: var(--neon-blue); margin-bottom: 40px; text-transform: uppercase; font-size: 24px; letter-spacing: 2px; }
+        .nav-item { padding: 15px; margin-bottom: 8px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.02); border: 1px solid transparent; transition: 0.3s; }
+        .nav-item:hover { background: rgba(0, 242, 255, 0.05); }
+        .nav-item.active { background: rgba(0, 242, 255, 0.1); border-color: var(--neon-blue); color: var(--neon-blue); }
+        .btn-qcm { margin-top: 15px; padding: 15px; background: linear-gradient(135deg, #00f2ff, #bc13fe); color: white; text-decoration: none; border-radius: 12px; text-align: center; font-weight: 700; box-shadow: 0 4px 15px rgba(188, 19, 254, 0.3); }
+        .main-content { flex: 1; padding: 40px; display: flex; flex-direction: column; align-items: center; overflow-y: auto; }
+        .video-box { width: 100%; max-width: 900px; aspect-ratio: 16/9; border: 2px solid rgba(0, 242, 255, 0.2); border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 0 30px rgba(0, 242, 255, 0.1); }
+        .info-card { width: 100%; max-width: 900px; margin-top: 30px; background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        h2 { margin: 0; color: white; font-size: 26px; }
+        p { color: #b0c4de; line-height: 1.6; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">CYBERSHIELD</div>
+        <div class="nav-item active" onclick="change(1, this)"><i class="fa-solid fa-shield-halved"></i> 1. Analyse</div>
+        <div class="nav-item" onclick="change(2, this)"><i class="fa-solid fa-user-secret"></i> 2. Social Eng.</div>
+        <div class="nav-item" onclick="change(3, this)"><i class="fa-solid fa-lock"></i> 3. Défense</div>
+        <a href="/quiz" class="btn-qcm"><i class="fa-solid fa-graduation-cap"></i> QCM</a>
+    </div>
+    <div class="main-content">
+        <div class="video-box">
+            <iframe id="vf" width="100%" height="100%" src="https://www.youtube.com/embed/8-9mHeL5m8E" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="info-card">
+            <h2 id="mt">Chapitre I : L'Analyse du Piège</h2>
+            <p id="md">Apprenez à vérifier les liens (survoler sans cliquer) et pourquoi le cadenas ne garantit pas la sécurité.</p>
+        </div>
+    </div>
+
+    <script>
+        const data = {
+            1: { 
+                t: "Chapitre I : L'Analyse du Piège", 
+                d: "Indispensable pour le QCM : Apprenez comment vérifier un lien avant de cliquer et pourquoi le cadenas ne suffit pas.", 
+                v: "https://www.youtube.com/embed/8-9mHeL5m8E" 
+            },
+            2: { 
+                t: "Chapitre II : Ingénierie Sociale", 
+                d: "Focus QCM : Comprenez la différence entre phishing de masse et 'Spear Phishing' (attaque ciblée).", 
+                v: "https://www.youtube.com/embed/lc7scxvKQOo" 
+            },
+            3: { 
+                t: "Chapitre III : Maîtrise Défensive", 
+                d: "Focus QCM : Pourquoi signaler est crucial et comment la double authentification (2FA) vous protège.", 
+                v: "https://www.youtube.com/embed/Is7InXfSshE" 
+            }
+        };
+        function change(id, el) {
+            document.getElementById('vf').src = data[id].v;
+            document.getElementById('mt').innerText = data[id].t;
+            document.getElementById('md').innerText = data[id].d;
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+        }
+    </script>
+</body>
+</html>

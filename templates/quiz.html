@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #05050a; color: white; font-family: 'Urbanist', sans-serif; padding: 50px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .q-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 25px; border-radius: 15px; margin-bottom: 20px; }
+        h1 { color: #00f2ff; text-align: center; margin-bottom: 40px; }
+        h3 { color: #bc13fe; margin-top: 0; }
+        .btn-finish { background: #22c55e; color: white; padding: 20px; border: none; border-radius: 50px; width: 100%; font-size: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-finish:hover { background: #16a34a; box-shadow: 0 0 20px rgba(34, 197, 94, 0.4); }
+        
+        /* Style pour le champ email */
+        .email-field {
+            background: rgba(0, 242, 255, 0.05);
+            border: 2px solid #00f2ff;
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            width: 100%;
+            margin-bottom: 30px;
+            font-size: 16px;
+            outline: none;
+        }
+        label { cursor: pointer; display: block; padding: 5px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Challenge de Validation</h1>
+        
+        <form id="quiz-form" action="/submit_quiz" method="POST">
+            
+            <div class="q-card">
+                <h3>Vérification d'identité</h3>
+                <p style="margin-bottom: 10px; opacity: 0.7;">Veuillez confirmer votre email pour valider la formation :</p>
+                <input type="email" name="email" class="email-field" placeholder="votre@email.com" required>
+            </div>
+
+            <div class="q-card">
+                <h3>1. Comment vérifier la destination réelle d'un lien ?</h3>
+                <label><input type="radio" name="q1" value="0" required> Cliquer pour voir où ça va</label>
+                <label><input type="radio" name="q1" value="1"> Survoler le lien avec la souris sans cliquer</label>
+            </div>
+
+            <div class="q-card">
+                <h3>2. Un email urgent demande votre mot de passe, que faites-vous ?</h3>
+                <label><input type="radio" name="q2" value="0" required> Je réponds vite pour éviter les problèmes</label>
+                <label><input type="radio" name="q2" value="1"> Je ne réponds jamais par email pour des données sensibles</label>
+            </div>
+
+            <div class="q-card">
+                <h3>3. Qu'est-ce que le "Spear Phishing" ?</h3>
+                <label><input type="radio" name="q3" value="0" required> Une attaque envoyée à des millions de gens</label>
+                <label><input type="radio" name="q3" value="1"> Une attaque ciblée et personnalisée sur une personne</label>
+            </div>
+
+            <div class="q-card">
+                <h3>4. Le cadenas vert garantit-il que le site est honnête ?</h3>
+                <label><input type="radio" name="q4" value="0" required> Oui, toujours</label>
+                <label><input type="radio" name="q4" value="1"> Non, il garantit seulement que la connexion est chiffrée</label>
+            </div>
+
+            <div class="q-card">
+                <h3>5. Quelle est l'action la plus utile après un phishing ?</h3>
+                <label><input type="radio" name="q5" value="0" required> Supprimer le mail discrètement</label>
+                <label><input type="radio" name="q5" value="1"> Signaler l'email au département sécurité/IT</label>
+            </div>
+
+            <div class="q-card">
+                <h3>6. Quel outil protège le mieux même si le mot de passe est volé ?</h3>
+                <label><input type="radio" name="q6" value="0" required> L'antivirus</label>
+                <label><input type="radio" name="q6" value="1"> La Double Authentification (2FA/MFA)</label>
+            </div>
+
+            <button type="submit" class="btn-finish">SOUMETTRE ET VALIDER</button>
+        </form>
+    </div>
+
+    <script>
+        // Ce script s'exécute juste avant l'envoi pour confirmer à l'utilisateur
+        document.getElementById('quiz-form').onsubmit = function() {
+            alert("FÉLICITATIONS ! 🎊\n\nVotre réponse a été enregistrée. Votre vigilance est maintenant votre bouclier.");
+        };
+    </script>
+</body>
+</html>
